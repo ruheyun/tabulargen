@@ -31,7 +31,11 @@ def main():
     parser.add_argument('--sample', action='store_true', default=False)
     parser.add_argument('--eval', action='store_true', default=False)
     parser.add_argument('--eval5', action='store_true', default=False)
+    parser.add_argument('--epochs', type=int)
+    parser.add_argument('--cat_encoder', type=str)
     parser.add_argument('--time_sampling', type=str)
+    parser.add_argument('--scheduler', type=str)
+    parser.add_argument('--num_timesteps', type=int)
     parser.add_argument('--sample_seed', type=int)
     parser.add_argument('--ratio', type=float, default=1.0)
     parser.add_argument('--is_dp', action='store_true', default=False)
@@ -43,8 +47,20 @@ def main():
     args = parser.parse_args()
     raw_config = load_config(args.config)
 
+    if args.epochs is not None and args.epochs >= 0:
+        raw_config['train']['epochs'] = args.epochs
+
+    if args.cat_encoder is not None:
+        raw_config['encoding']['cat_encoder'] = args.cat_encoder
+
     if args.time_sampling is not None:
         raw_config['diffusion']['time_sampling'] = args.time_sampling
+
+    if args.scheduler is not None:
+        raw_config['diffusion']['scheduler'] = args.scheduler
+
+    if args.num_timesteps is not None and args.num_timesteps >= 0:
+        raw_config['diffusion']['num_timesteps'] = args.num_timesteps
 
     if args.sample_seed is not None and args.sample_seed >= 0:
         raw_config['sample']['seed'] = args.sample_seed

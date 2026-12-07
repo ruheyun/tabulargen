@@ -5,7 +5,7 @@ device = "cuda:0"
 path = "data/market"
 
 [experiment]
-path = "exp/market/run_00"
+path = "exp/market/run"
 
 [encoding]
 num_encoder = "minmax"

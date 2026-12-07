@@ -5,7 +5,7 @@ device = "cuda:0"
 path = "data/cardio"
 
 [experiment]
-path = "exp/cardio/run_00"
+path = "exp/cardio/run"
 
 [encoding]
 num_encoder = "minmax"

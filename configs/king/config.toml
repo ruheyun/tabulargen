@@ -5,7 +5,7 @@ device = "cuda:0"
 path = "data/king"
 
 [experiment]
-path = "exp/king/run_00"
+path = "exp/king/run"
 
 [encoding]
 num_encoder = "minmax"
