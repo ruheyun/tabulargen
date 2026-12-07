@@ -73,7 +73,7 @@ if __name__ == "__main__":
     models = ['catboost', 'tree', 'rf', 'lr', 'mlp']
 
     dns = ['beijing']
-    mdls = ['ctgan', 'tvae', 'findiff']
+    mdls = ['tvae', 'findiff']
     eps = ['1', '5', '10']
 
     main(dns, mdls, eps, models)
